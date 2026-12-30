@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tayo4D - Data Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#10091a;color:#eafffb;font-family:Arial,sans-serif;padding:22px}
+.wrap{max-width:1100px;margin:auto}.nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;border:1px solid #c78cff55;border-radius:14px;background:#06191d;margin-bottom:24px}
+.nav a{color:#b8d9d5;text-decoration:none;padding:10px 13px;border-radius:9px;font-size:13px;font-weight:bold}.nav a.active{background:#c78cff22;color:#c78cff;border:1px solid #c78cff77}
+.card{min-height:420px;border:1px solid #c78cff66;border-radius:22px;background:linear-gradient(145deg,#061c20,#041216);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;box-shadow:0 15px 50px #0005}
+.icon{width:76px;height:76px;border:1px solid #c78cff;border-radius:22px;display:grid;place-items:center;color:#c78cff;font-size:32px;margin-bottom:20px}
+small{letter-spacing:.18em;color:#c78cff;font-weight:bold}h1{margin:10px 0 12px;font-size:32px}p{color:#a8c7c2;line-height:1.7;max-width:520px}.status{margin-top:18px;border:1px solid #78928e;border-radius:20px;padding:10px 18px;font-size:11px;color:#b6cbc7}
+
+/* Persistent collapsible multi-site navigation */
+:root{--side-width:226px;--side-mini:72px}
+body{padding-left:calc(var(--side-width) + 24px)!important;transition:padding-left .25s ease}
+.sidebar{position:fixed;z-index:1000;inset:0 auto 0 0;width:var(--side-width);padding:22px 15px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(2,22,27,.99),rgba(2,13,19,.99));border-right:1px solid rgba(72,224,208,.25);box-shadow:12px 0 38px rgba(0,0,0,.25);transition:width .25s ease,padding .25s ease;overflow:hidden}
+.brand-mark{display:flex;align-items:center;gap:10px;padding:2px 4px 25px;border-bottom:1px solid rgba(83,231,215,.16);white-space:nowrap}
+.brand-emblem{display:grid;place-items:center;flex:0 0 49px;width:49px;height:49px;border:1px solid #27e5d9;border-radius:50%;color:#28e8dc;font-size:34px;line-height:1;text-shadow:0 0 12px #20e7dc;box-shadow:0 0 14px rgba(41,229,220,.28),inset 0 0 12px rgba(41,229,220,.12)}
+.brand-mark b{display:block;font-size:11px;letter-spacing:1.2px;color:#eafffc}.brand-mark small{display:block;margin-top:4px;font-size:8px;letter-spacing:1px;color:#7bbdb7}
+.nav-caption{margin:24px 9px 10px;font-size:9px;letter-spacing:1.6px;color:#689c98;font-weight:800;white-space:nowrap}
+.side-nav{display:grid;gap:8px}.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:12px 11px;border:1px solid transparent;border-radius:12px;background:transparent;color:#a8c9c6;font:600 11px Inter,Arial,sans-serif;text-align:left;text-decoration:none;cursor:pointer;transition:.2s;white-space:nowrap}.nav-item:hover{background:rgba(38,197,185,.09);color:#fff;border-color:rgba(76,220,207,.18)}.nav-item.active{color:#eafffc;background:linear-gradient(110deg,rgba(14,143,135,.32),rgba(20,73,80,.28));border-color:rgba(82,233,218,.42);box-shadow:inset 3px 0 #50e4d4,0 6px 18px rgba(0,0,0,.15)}
+.nav-symbol{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:8px;background:rgba(53,211,197,.11);color:#69eadd;font-size:15px}.nav-item i{margin-left:auto;font-style:normal;font-size:8px;letter-spacing:.8px;color:#649b96}.sidebar-foot{display:flex;align-items:flex-start;margin-top:auto;padding:13px 9px;border-top:1px solid rgba(83,231,215,.16);font-size:8px;letter-spacing:1px;color:#8cc7c0;white-space:nowrap}.sidebar-foot small{display:block;margin:7px 0 0 14px;font-size:7px;color:#5e8885}.pulse-dot{display:inline-block;flex:0 0 7px;width:7px;height:7px;margin:2px 7px 0 0;border-radius:50%;background:#4ce0a7;box-shadow:0 0 10px #4ce0a7}
+.sidebar-toggle{position:fixed;z-index:1002;top:20px;left:calc(var(--side-width) - 18px);width:34px;height:34px;border:1px solid rgba(83,231,215,.38);border-radius:10px;background:#062329;color:#bffff7;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 0 14px rgba(30,220,205,.12);transition:left .25s ease,transform .25s ease}
+body.sidebar-collapsed{padding-left:calc(var(--side-mini) + 24px)!important}body.sidebar-collapsed .sidebar{width:var(--side-mini);padding-left:10px;padding-right:10px}body.sidebar-collapsed .brand-mark{justify-content:center;padding:2px 0 18px}body.sidebar-collapsed .brand-copy,body.sidebar-collapsed .nav-caption,body.sidebar-collapsed .nav-text,body.sidebar-collapsed .nav-item i,body.sidebar-collapsed .foot-copy{display:none}body.sidebar-collapsed .nav-item{justify-content:center;padding:11px 8px}body.sidebar-collapsed .sidebar-foot{justify-content:center;padding:13px 0}body.sidebar-collapsed .pulse-dot{margin:2px 0 0}body.sidebar-collapsed .sidebar-toggle{left:calc(var(--side-mini) - 17px);transform:rotate(180deg)}
+@media(max-width:750px){body{padding-left:calc(var(--side-mini) + 18px)!important;padding-top:18px!important}.sidebar{width:var(--side-mini);padding:12px 9px}.brand-mark{justify-content:center;padding:2px 0 18px}.brand-copy,.nav-caption,.nav-text,.nav-item i,.foot-copy{display:none}.nav-item{justify-content:center;padding:10px 7px}.sidebar-foot{justify-content:center;padding:12px 0}.pulse-dot{margin:2px 0 0}.sidebar-toggle{left:calc(var(--side-mini) - 17px);top:12px;transform:rotate(180deg)}body.sidebar-collapsed{padding-left:calc(var(--side-mini) + 18px)!important}body.sidebar-collapsed .sidebar-toggle{transform:rotate(0deg)}}
+
+
+/* SIDEBAR POLISH: stable edge, true icon-only collapse, and content sizing */
+:root{--side-width:226px;--side-mini:72px}
+html{width:100%;max-width:100%;overflow-x:hidden}
+body{
+  width:auto!important;max-width:100%!important;min-width:0!important;
+  padding-left:calc(var(--side-width) + 24px)!important;
+  padding-right:18px!important;
+  overflow-x:hidden!important;
+  transition:padding-left .22s ease!important;
+}
+.sidebar{
+  position:fixed!important;left:0!important;top:0!important;bottom:0!important;
+  width:var(--side-width)!important;max-width:var(--side-width)!important;
+  z-index:1200!important;overflow:hidden!important;
+  transition:width .22s ease,padding .22s ease!important;
+}
+.sidebar-toggle{
+  position:fixed!important;z-index:1300!important;
+  left:calc(var(--side-width) - 17px)!important;top:18px!important;
+  width:36px!important;height:36px!important;
+  display:grid!important;place-items:center!important;
+  padding:0!important;line-height:1!important;
+  transform:none!important;transition:left .22s ease!important;
+}
+body.sidebar-collapsed{
+  padding-left:calc(var(--side-mini) + 24px)!important;
+}
+body.sidebar-collapsed .sidebar{
+  width:var(--side-mini)!important;max-width:var(--side-mini)!important;
+  padding-left:9px!important;padding-right:9px!important;
+}
+body.sidebar-collapsed .sidebar-toggle{
+  left:calc(var(--side-mini) - 17px)!important;
+}
+body.sidebar-collapsed .brand-mark{
+  justify-content:center!important;gap:0!important;padding-left:0!important;padding-right:0!important;
+}
+body.sidebar-collapsed .brand-mark > div,
+body.sidebar-collapsed .brand-copy,
+body.sidebar-collapsed .brand-mark b,
+body.sidebar-collapsed .brand-mark small,
+body.sidebar-collapsed .nav-caption,
+body.sidebar-collapsed .nav-text,
+body.sidebar-collapsed .nav-item > span:not(.nav-symbol),
+body.sidebar-collapsed .nav-item > i,
+body.sidebar-collapsed .foot-copy,
+body.sidebar-collapsed .sidebar-foot small{
+  display:none!important;
+}
+body.sidebar-collapsed .nav-item{
+  justify-content:center!important;gap:0!important;
+  padding:11px 7px!important;min-width:0!important;
+}
+body.sidebar-collapsed .nav-symbol{
+  display:grid!important;place-items:center!important;margin:0!important;
+}
+body.sidebar-collapsed .sidebar-foot{
+  justify-content:center!important;padding:13px 0!important;
+}
+body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
+.app-content{min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+.main-panel,.site-file-nav,.topbar,.welcome,.header-title,.status-sesi{
+  width:100%;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+.main-panel{overflow-x:auto}
+@media(max-width:750px){
+  body{padding-left:calc(var(--side-mini) + 18px)!important;padding-right:10px!important;padding-top:18px!important}
+  .sidebar{width:var(--side-mini)!important;max-width:var(--side-mini)!important;padding:12px 9px!important}
+  .brand-mark{justify-content:center!important;padding:2px 0 18px!important}
+  .brand-mark > div,.brand-copy,.nav-caption,.nav-text,.nav-item > span:not(.nav-symbol),.nav-item > i,.foot-copy,.sidebar-foot{display:none!important}
+  .side-nav{display:flex!important;flex-direction:column!important;min-width:0!important}
+  .nav-item{justify-content:center!important;padding:10px 7px!important}
+  .sidebar-toggle{left:calc(var(--side-mini) - 17px)!important;top:12px!important}
+  body.sidebar-collapsed{padding-left:calc(var(--side-mini) + 18px)!important}
+}
+
+</style></head>
+<body><aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+  <div class="brand-mark"><span class="brand-emblem">☯</span><div class="brand-copy"><b>DATA CENTER</b><small>MULTI SITE CONTROL</small></div></div>
+  <div class="nav-caption">MENU UTAMA</div>
+  <nav class="side-nav" aria-label="Navigasi situs">
+    <a class="nav-item " href="index.html"><span class="nav-symbol">◫</span><span class="nav-text">Overview</span><i>ALL</i></a>
+    <a class="nav-item " href="djarum4d.html"><span class="nav-symbol">✦</span><span class="nav-text">Djarum4D</span><i>01</i></a>
+    <a class="nav-item active" href="tayo4d.html"><span class="nav-symbol">◈</span><span class="nav-text">Tayo4D</span><i>02</i></a>
+    <a class="nav-item " href="bigo4d.html"><span class="nav-symbol">⬡</span><span class="nav-text">Bigo4D</span><i>03</i></a>
+    <a class="nav-item " href="ayutogel.html"><span class="nav-symbol">❋</span><span class="nav-text">AyuTogel</span><i>04</i></a>
+  </nav>
+  <div class="sidebar-foot"><span class="pulse-dot"></span><span class="foot-copy"> SYSTEM READY <small>4 SITE WORKSPACE</small></span></div>
+</aside>
+<button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Sembunyikan menu" title="Sembunyikan / tampilkan menu">‹</button><main class="wrap">
+
+<section class="card"><div class="icon">◈</div><small>MODUL BELUM TERSEDIA</small><h1>Tayo4D</h1>
+<p>Area kerja untuk Tayo4D masih kosong. Modul dan tema khusus akan ditambahkan setelah file project Tayo4D tersedia.</p>
+<div class="status">MENUNGGU FILE PROJECT</div></section>
+</main><script>
+(function(){
+ const key='multi_site_sidebar_collapsed_v1';
+ const button=document.getElementById('sidebarToggle');
+ const apply=(collapsed)=>{
+   document.body.classList.toggle('sidebar-collapsed',collapsed);
+   if(button){
+     button.textContent=collapsed?'›':'‹';
+     button.setAttribute('aria-label',collapsed?'Tampilkan menu':'Sembunyikan menu');
+     button.title=collapsed?'Tampilkan menu':'Sembunyikan menu';
+   }
+ };
+ let saved=false;
+ try{saved=localStorage.getItem(key)==='1';}catch(e){}
+ apply(saved);
+ if(button) button.addEventListener('click',()=>{
+   const next=!document.body.classList.contains('sidebar-collapsed');
+   apply(next);
+   try{localStorage.setItem(key,next?'1':'0');}catch(e){}
+ });
+})();;
+</script></body></html>
