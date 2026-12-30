@@ -1515,7 +1515,16 @@ body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
 
 </div>
 
+
+<select id="situsCari" aria-label="Situs aktif" hidden>
+  <option value="regc" selected>Djarum4D</option>
+  <option value="tayo4d" >Tayo4D</option>
+  <option value="bigo4d" >Bigo4D</option>
+  <option value="ayutogel" >AyuTogel</option>
+</select>
+
 <script>
+
 
 /* ELEMENTS */
 
@@ -1524,6 +1533,21 @@ const CEK_KUNCI = "kmenang-4r8k-2m7q";
 let challengeId = "";
 
 let sesiSampai = "";
+let catatanSesi = "";
+let serverPahamSitus = false;
+
+function kunciSitus() {
+    const el = document.getElementById("situsCari");
+    return el ? el.value : "regc";
+}
+
+function namaSitus() {
+    const el = document.getElementById("situsCari");
+    if (!el || !el.options[el.selectedIndex]) {
+        return "Djarum";
+    }
+    return el.options[el.selectedIndex].text;
+}
 
 function tulisSisa(total) {
     const jam = Math.floor(total / 3600);
@@ -1541,24 +1565,45 @@ function lukisSesi() {
     if (!el) {
         return;
     }
+    const nama = namaSitus();
+    if (catatanSesi) {
+        el.textContent = catatanSesi;
+        el.className = "status-sesi sesi-habis";
+        return;
+    }
     if (!sesiSampai) {
-        el.textContent = "Session habis. Klik Login captcha.";
+        el.textContent = "Session " + nama + " habis. Klik Login captcha.";
         el.className = "status-sesi sesi-habis";
         return;
     }
     const sisa = Math.round((new Date(sesiSampai).getTime() - Date.now()) / 1000);
     if (sisa <= 0) {
         sesiSampai = "";
-        el.textContent = "Session habis. Klik Login captcha.";
+        el.textContent = "Session " + nama + " habis. Klik Login captcha.";
         el.className = "status-sesi sesi-habis";
         return;
     }
-    el.textContent = "Session captcha aktif. Sisa " + tulisSisa(sisa);
+    el.textContent = "Session " + nama + " aktif. Sisa " + tulisSisa(sisa);
     el.className = "status-sesi sesi-hidup";
 }
 
 function muatSesi() {
-    cekPost("/sesi", {}).then(function (data) {
+    const minta = kunciSitus();
+    cekPost("/sesi", { situs: minta }).then(function (data) {
+        serverPahamSitus = !!(data && data.situs);
+        if (data && data.situs && data.situs !== minta) {
+            sesiSampai = "";
+            catatanSesi = namaSitus() + " belum login.";
+            lukisSesi();
+            return;
+        }
+        if (!serverPahamSitus && minta !== "regc") {
+            sesiSampai = "";
+            catatanSesi = namaSitus() + " belum login. Yang hidup masih session Djarum.";
+            lukisSesi();
+            return;
+        }
+        catatanSesi = "";
         sesiSampai = data && data.ok && data.expiresAt ? data.expiresAt : "";
         lukisSesi();
     }).catch(function () {
@@ -1577,6 +1622,10 @@ function pesanCek(teks) {
 function cekPost(path, fields) {
     const body = new URLSearchParams(fields || {});
     body.set("kunci", CEK_KUNCI);
+    const situs = document.getElementById("situsCari");
+    if (situs && !body.has("situs")) {
+        body.set("situs", situs.value);
+    }
     return fetch(CEK_URL + path, { method: "POST", body }).then(function (res) {
         return res.json();
     });
@@ -1592,8 +1641,9 @@ document.getElementById("btnAmbilCaptcha").addEventListener("click", function ()
     cekPost("/captcha", { baru: "1" }).then(function (data) {
         if (data.imageBase64) {
             document.getElementById("gambarCaptcha").src = "data:image/png;base64," + data.imageBase64;
+            document.getElementById("angkaCaptcha").value = "";
             challengeId = data.challengeId || "";
-            pesanCek("Isi angka captcha, lalu login.");
+            pesanCek("Gambar baru. Ketik 6 karakter yang ada di gambar ini.");
             return;
         }
         pesanCek(data.pesan || "Gambar belum siap. Klik ambil captcha lagi.");
@@ -1603,12 +1653,26 @@ document.getElementById("btnAmbilCaptcha").addEventListener("click", function ()
 });
 
 document.getElementById("btnLoginIdn").addEventListener("click", function () {
+    const captcha = document.getElementById("angkaCaptcha").value.trim();
+    const password = document.getElementById("passIdn").value;
+    if (captcha.length !== 6) {
+        pesanCek("Captcha harus tepat 6 karakter, sama dengan gambar yang sekarang. Yang di kotak ada " + captcha.length + ".");
+        return;
+    }
+    if (password.length > 20) {
+        pesanCek("Password panel IDN maksimal 20 karakter. Yang lebih panjang dipotong, lalu ditolak.");
+        return;
+    }
+    if (kunciSitus() !== "regc" && !serverPahamSitus) {
+        pesanCek("Jangan login " + namaSitus() + " dulu. Server masih menulis ke session Djarum.");
+        return;
+    }
     pesanCek("Mengirim login...");
     cekPost("/masuk", {
         challengeId: challengeId,
         username: document.getElementById("userIdn").value,
-        password: document.getElementById("passIdn").value,
-        captcha: document.getElementById("angkaCaptcha").value
+        password: password,
+        captcha: captcha
     }).then(function (data) {
         pesanCek(data.pesan || (data.ok ? "Login berhasil." : "Login gagal."));
         if (data.ok) {
@@ -1616,6 +1680,7 @@ document.getElementById("btnLoginIdn").addEventListener("click", function () {
             document.getElementById("angkaCaptcha").value = "";
             document.getElementById("panelLogin").hidden = true;
             if (data.expiresAt) {
+                catatanSesi = "";
                 sesiSampai = data.expiresAt;
                 lukisSesi();
             } else {
@@ -1623,7 +1688,9 @@ document.getElementById("btnLoginIdn").addEventListener("click", function () {
             }
         } else if (data.imageBase64) {
             document.getElementById("gambarCaptcha").src = "data:image/png;base64," + data.imageBase64;
+            document.getElementById("angkaCaptcha").value = "";
             challengeId = data.challengeId || challengeId;
+            pesanCek((data.pesan || "Login ditolak.") + " Gambar sudah berganti. Ketik 6 karakter dari gambar yang baru.");
         }
     }).catch(function () {
         pesanCek("API belum menjawab. Halaman server perlu di-pull dulu.");
@@ -1634,6 +1701,10 @@ document.getElementById("btnCariKode").addEventListener("click", function () {
     const kode = document.getElementById("kodeRound").value.replace(/\D/g, "");
     if (!/^\d{8,30}$/.test(kode)) {
         pesanCek("Isi angka round, 8 sampai 30 digit.");
+        return;
+    }
+    if (kunciSitus() !== "regc" && !serverPahamSitus) {
+        pesanCek("Cari kode " + namaSitus() + " belum jalan. Server masih mencari di Djarum.");
         return;
     }
     pesanCek("Mencari kode...");
@@ -1650,6 +1721,19 @@ document.getElementById("btnCariKode").addEventListener("click", function () {
     });
 });
 
+document.getElementById("situsCari").addEventListener("change", function () {
+    challengeId = "";
+    document.getElementById("angkaCaptcha").value = "";
+    const gambar = document.getElementById("gambarCaptcha");
+    if (gambar) {
+        gambar.removeAttribute("src");
+    }
+    sesiSampai = "";
+    catatanSesi = "";
+    lukisSesi();
+    muatSesi();
+});
+
 muatSesi();
 setInterval(lukisSesi, 1000);
 setInterval(muatSesi, 30000);
@@ -1661,24 +1745,6 @@ const upValue = document.getElementById("upValue");
 const modal = document.getElementById("customModal");
 
 let processedRows = [];
-
-
-/* DAILY MULTI-SITE TRANSACTION SYNC */
-function simpanRingkasanDjarum(rows){
-    const key = "multisite_daily_transactions_v2";
-    let all = {};
-    try { all = JSON.parse(localStorage.getItem(key) || "{}"); } catch(e) { all = {}; }
-    const now = new Date();
-    const dateKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-    if (!all[dateKey]) all[dateKey] = {};
-    const existing = Array.isArray(all[dateKey].djarum4d) ? all[dateKey].djarum4d : [];
-    const ids = rows.map((r,index) => {
-        const ticket = String(r.ticket || "").trim();
-        return ticket && ticket !== "-" ? ticket : `NO-ROUND-${dateKey}-${index}-${String(r.userId||"")}`;
-    });
-    all[dateKey].djarum4d = [...new Set([...existing, ...ids])];
-    localStorage.setItem(key, JSON.stringify(all));
-}
 
 /* PROCESS DATA */
 
@@ -1716,6 +1782,7 @@ function processDataManual() {
     processedRows = rows;
 
     renderTable(rows);
+    window.hsSaveOverviewTransactions && window.hsSaveOverviewTransactions(rows);
 
     showModal(
         "Proses Berhasil",
@@ -1917,7 +1984,6 @@ function renderTable(rows) {
         "up-flash-konslet",
         overallUP >= 300
     );
-    simpanRingkasanDjarum(rows);
 }
 
 /* EMPTY TABLE */
@@ -1943,53 +2009,78 @@ function renderEmpty() {
 async function copyTableData() {
 
     if (!processedRows.length) {
+
         showModal(
             "Belum Ada Data",
             "Proses data terlebih dahulu sebelum menyalin.",
             "!"
         );
+
         return;
     }
 
-    // Hanya salin baris data; judul kolom sudah tersedia di Google Sheets.
-    // Urutan kolom harus sama dengan template spreadsheet pengguna.
-    const output = processedRows.map(r => [
-        r.userId || "-",
-        r.namaRekening || r.nama || "-",
-        r.nomorRekening || r.rekening || "-",
-        r.permainan || "-",
-        r.ticket || "-",
-        Number(r.menang || 0).toLocaleString("en-US"),
-        Number(r.taruhan || 0).toLocaleString("en-US")
-    ].join("\t")).join("\n");
+    // Salin hanya kolom yang diminta.
+    const headers = [
+        "USER ID",
+        "NAMA REKENING",
+        "NOMOR REKENING",
+        "PERMAINAN",
+        "KODE TICKET",
+        "TOTAL KEMENANGAN",
+        "NILAI TARUHAN"
+    ];
+
+    const output = [
+        headers.join("\t"),
+        ...processedRows.map(r => [
+            r.userId || "-",
+            r.namaRekening || r.nama || "-",
+            r.nomorRekening || r.rekening || "-",
+            r.permainan || "-",
+            r.ticket || "-",
+            Number(r.menang || 0).toLocaleString("en-US"),
+            Number(r.taruhan || 0).toLocaleString("en-US")
+        ].join("\t"))
+    ].join("\n");
 
     try {
+
         if (navigator.clipboard && window.isSecureContext) {
+
             await navigator.clipboard.writeText(output);
+
         } else {
+
             fallbackCopy(output);
+
         }
 
         showModal(
             "Data Berhasil Disalin",
-            `${processedRows.length} baris data berhasil disalin dalam 7 kolom tanpa judul.`,
+            `${processedRows.length} data berhasil disalin dengan 7 kolom yang dipilih.`,
             "✓"
         );
 
     } catch (error) {
+
         try {
+
             fallbackCopy(output);
+
             showModal(
                 "Data Berhasil Disalin",
                 "Data berhasil disalin.",
                 "✓"
             );
+
         } catch (err) {
+
             showModal(
                 "Gagal Menyalin",
                 "Periksa izin clipboard browser.",
                 "!"
             );
+
         }
     }
 }
@@ -2061,12 +2152,6 @@ function deleteAllData() {
     processedRows = [];
 
     renderEmpty();
-    const summaryKey = "multisite_dashboard_summary_v1";
-    try {
-        const all = JSON.parse(localStorage.getItem(summaryKey) || "{}");
-        delete all.djarum4d;
-        localStorage.setItem(summaryKey, JSON.stringify(all));
-    } catch(e) {}
     closeModal();
 
     showModal(
@@ -2111,6 +2196,7 @@ modal.addEventListener("click", e => {
 
 });
 
+
 </script>
 
 <script>
@@ -2135,5 +2221,23 @@ modal.addEventListener("click", e => {
  });
 })();;
 </script>
+
+<script>
+/* Keep the original 3D SHIO Overview daily counts in sync with the new API flow. */
+window.hsSaveOverviewTransactions = function(rows) {
+  try {
+    const key = "multisite_daily_transactions_v2";
+    const d = new Date();
+    const date = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const site = document.getElementById("situsCari")?.value || "regc";
+    const siteKey = site === "regc" ? "djarum4d" : site;
+    const all = JSON.parse(localStorage.getItem(key) || "{}");
+    if (!all[date]) all[date] = {};
+    all[date][siteKey] = Array.isArray(rows) ? rows : [];
+    localStorage.setItem(key, JSON.stringify(all));
+  } catch (e) {}
+};
+</script>
+
 </body>
 </html>

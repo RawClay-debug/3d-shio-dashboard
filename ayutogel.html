@@ -1,16 +1,1179 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AyuTogel - Data Center</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#1b0815;color:#eafffb;font-family:Arial,sans-serif;padding:22px}
-.wrap{max-width:1100px;margin:auto}.nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px;border:1px solid #ff91cb55;border-radius:14px;background:#06191d;margin-bottom:24px}
-.nav a{color:#b8d9d5;text-decoration:none;padding:10px 13px;border-radius:9px;font-size:13px;font-weight:bold}.nav a.active{background:#ff91cb22;color:#ff91cb;border:1px solid #ff91cb77}
-.card{min-height:420px;border:1px solid #ff91cb66;border-radius:22px;background:linear-gradient(145deg,#061c20,#041216);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;box-shadow:0 15px 50px #0005}
-.icon{width:76px;height:76px;border:1px solid #ff91cb;border-radius:22px;display:grid;place-items:center;color:#ff91cb;font-size:32px;margin-bottom:20px}
-small{letter-spacing:.18em;color:#ff91cb;font-weight:bold}h1{margin:10px 0 12px;font-size:32px}p{color:#a8c7c2;line-height:1.7;max-width:520px}.status{margin-top:18px;border:1px solid #78928e;border-radius:20px;padding:10px 18px;font-size:11px;color:#b6cbc7}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome AyuTogel Dashboard</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --purple: #b84cff;
+    --purple-light: #d69aff;
+    --pink: #ed5bdf;
+    --panel: rgba(16, 7, 25, .70);
+    --border: rgba(204, 120, 255, .48);
+    --text: #fff;
+    --muted: #b5a4c3;
+    --green: #37d6a0;
+    --red: #ff668d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px;
+    color: var(--text);
+    font-family: Inter, sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(5, 2, 10, .25),
+            rgba(5, 2, 10, .45)
+        ),
+        url("ayutogel-bg-natal2026.webp")
+        center center / cover fixed no-repeat;
+
+    background-color: #08030d;
+}
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+.search-box {
+    width: 300px;
+    padding: 13px 17px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: rgba(22, 10, 34, .67);
+    color: white;
+    backdrop-filter: blur(15px);
+    font-size: 12px;
+}
+
+.top-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.top-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(32, 15, 45, .75);
+    border: 1px solid var(--border);
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.welcome {
+    color: #e5d4f1;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.header-title h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    text-shadow: 0 0 20px rgba(213, 120, 255, .5);
+}
+
+.header-title h1 span {
+    color: #d78aff;
+}
+
+.period {
+    display: flex;
+    gap: 5px;
+    padding: 5px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: rgba(22, 9, 33, .7);
+    backdrop-filter: blur(15px);
+}
+
+.period span {
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 10px;
+    color: #cbbad7;
+}
+
+.period .active {
+    background: linear-gradient(120deg,#9635d8,#bd50e9);
+    color: white;
+}
+
+/* MAIN GLASS PANEL */
+
+.main-panel {
+    width: 100%;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+
+    background: rgba(13, 6, 20, .67);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 10px 50px rgba(0,0,0,.25),
+        0 0 25px rgba(178,70,255,.13),
+        inset 0 0 25px rgba(178,70,255,.04);
+}
+
+/* PANEL TITLE */
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 23px;
+}
+
+.panel-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 20px;
+    background: rgba(173, 78, 237, .2);
+    border: 1px solid rgba(206,143,255,.45);
+}
+
+.panel-heading h2 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* INPUT AREA */
+
+.input-section {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.input-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #e8d3f8;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    height: 150px;
+    padding: 16px;
+
+    border: 1px solid rgba(213,144,255,.55);
+    border-radius: 14px;
+
+    outline: none;
+    resize: vertical;
+
+    background: rgba(9, 3, 15, .65);
+    color: white;
+
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    line-height: 1.8;
+
+    backdrop-filter: blur(10px);
+    transition: .25s;
+}
+
+textarea::placeholder {
+    color: #95839f;
+}
+
+textarea:focus {
+    border-color: #d18aff;
+    box-shadow: 0 0 20px rgba(186,80,255,.2);
+}
+
+.kode-bar, .panel-login {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.kode-bar {
+    grid-template-columns: 1fr auto auto;
+}
+
+.panel-login input, .kode-bar input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(213,144,255,.55);
+    border-radius: 14px;
+    background: rgba(9, 3, 15, .65);
+    color: white;
+    font: inherit;
+    outline: none;
+}
+
+.panel-login img {
+    max-width: 220px;
+    min-height: 36px;
+    border-radius: 8px;
+    background: #111;
+}
+
+.cek-pesan {
+    min-height: 1.2em;
+    margin: 0 0 10px;
+    color: #e8d3f8;
+    font-size: 12px;
+}
+
+.status-sesi {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    margin: 12px auto;
+    max-width: 1100px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 800;
+    background: rgba(40, 16, 58, .92);
+    color: #e8d3f8;
+}
+
+.status-sesi.sesi-hidup {
+    color: #b6f3c8;
+    border: 1px solid #3d8f5a;
+}
+
+.status-sesi.sesi-habis {
+    color: #ffb1d0;
+    border: 1px solid #a14a6a;
+}
+
+/* RIGHT CONTROLS */
+
+.right-controls {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 21px;
+}
+
+.up-box {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 19px;
+
+    border: 1px solid rgba(209,132,255,.65);
+    border-radius: 14px;
+
+    background: rgba(89, 33, 116, .28);
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        inset 0 0 18px rgba(193,90,255,.1),
+        0 0 15px rgba(168,85,247,.08);
+}
+
+.up-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.up-icon {
+    font-size: 23px;
+    color: #e4a6ff;
+}
+
+.up-label {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+#upValue {
+    font-size: 22px;
+    font-weight: 800;
+    color: #e6a5ff;
+}
+
+.up-flash-konslet {
+    border-color: #34d399 !important;
+    box-shadow: 0 0 18px rgba(52,211,153,.25);
+}
+
+.konslet-text {
+    color: #34d399 !important;
+}
+
+/* BUTTONS */
+
+.button-group {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+
+.btn {
+    min-height: 60px;
+    padding: 12px 8px;
+
+    border-radius: 13px;
+    border: 1px solid transparent;
+
+    color: white;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    transition: .25s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.btn-process {
+    background: linear-gradient(120deg,#bb32f2,#7828e7);
+    border-color: rgba(231,167,255,.5);
+    box-shadow: 0 5px 22px rgba(166,49,238,.3);
+}
+
+.btn-copy {
+    background: rgba(93,47,120,.65);
+    border-color: rgba(203,138,255,.5);
+}
+
+.btn-delete {
+    background: rgba(111,24,62,.5);
+    border-color: rgba(255,105,165,.5);
+    color: #ffb1d0;
+}
+
+.btn:hover {
+    filter: brightness(1.15);
+}
+
+/* SEPARATOR */
+
+.separator {
+    margin: 25px 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(205,116,255,.6),
+        transparent
+    );
+}
+
+/* TABLE PANEL */
+
+.table-panel {
+    overflow: hidden;
+    border: 1px solid rgba(207,126,255,.55);
+    border-radius: 15px;
+
+    background: rgba(13, 5, 20, .55);
+
+    backdrop-filter: blur(13px);
+}
+
+.table-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 17px;
+
+    background: rgba(75,35,98,.25);
+    border-bottom: 1px solid rgba(195,116,255,.3);
+}
+
+.table-heading h3 {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.table-heading-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: rgba(177,75,239,.25);
+    border: 1px solid rgba(210,151,255,.4);
+    font-size: 17px;
+}
+
+.table-responsive {
+    width: 100%;
+    max-height: 350px;
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    padding: 15px 10px;
+
+    color: #edcaff;
+    background: rgba(90,37,120,.72);
+
+    border-bottom: 1px solid rgba(209,137,255,.5);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+tbody td {
+    padding: 15px 10px;
+    text-align: center;
+
+    font-size: 11px;
+    color: #f1e6f8;
+
+    border-bottom: 1px solid rgba(203,143,255,.13);
+}
+
+tbody tr {
+    transition: .2s;
+}
+
+tbody tr:hover {
+    background: rgba(177,78,238,.12);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.empty-state {
+    height: 180px;
+    color: #c5a6d9 !important;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 29px;
+    display: block;
+    margin-bottom: 12px;
+    color: #dca0ff;
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+
+    color: #b49bbf;
+    font-size: 9px;
+    letter-spacing: .5px;
+}
+
+/* MODAL */
+
+#customModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(5,2,10,.78);
+    backdrop-filter: blur(9px);
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 350px;
+    padding: 27px;
+
+    text-align: center;
+
+    background: rgba(28,12,41,.97);
+
+    border: 1px solid rgba(211,139,255,.5);
+    border-radius: 18px;
+
+    box-shadow: 0 0 35px rgba(172,75,235,.2);
+}
+
+.modal-icon {
+    font-size: 27px;
+    margin-bottom: 13px;
+    color: #dba3ff;
+}
+
+.modal-content h2 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.modal-content p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-ok {
+    color: white;
+    background: linear-gradient(120deg,#ae39e9,#7628d6);
+}
+
+.btn-cancel {
+    color: white;
+    background: #392345;
+}
+
+/* SCROLLBAR */
+
+.table-responsive::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #a64ed0;
+    border-radius: 10px;
+}
+
+@media(max-width:750px) {
+    body {
+        padding: 14px;
+        background-attachment: scroll;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .header-title {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .period {
+        align-self: flex-start;
+    }
+
+    .main-panel {
+        padding: 16px;
+    }
+
+    .input-section {
+        grid-template-columns: 1fr;
+    }
+
+    .right-controls {
+        padding-top: 0;
+    }
+
+    .button-group {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        min-height: 48px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
+
+/* DJARUM4D — PREMIUM TOSCA / EMERALD REFINEMENT */
+:root {
+    --purple: #20cdbb;
+    --purple-light: #9af7e9;
+    --pink: #42dfcf;
+    --panel: rgba(3, 29, 31, .76);
+    --border: rgba(62, 229, 211, .42);
+    --text: #f4fffd;
+    --muted: #a8d4ce;
+    --green: #4ee2a8;
+    --red: #ff718d;
+}
+body {
+    background:
+        linear-gradient(135deg, rgba(1, 19, 22, .45), rgba(0, 38, 39, .52)),
+        url("ayutogel-bg-natal2026.webp") center center / cover fixed no-repeat;
+    background-color: #031c20;
+}
+.topbar { margin-bottom: 24px; }
+.search-box, .top-icon, .period, .main-panel, .table-panel,
+textarea, .panel-login input, .kode-bar input, .up-box {
+    border-color: rgba(83, 231, 215, .36);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .16);
+}
+.search-box, .top-icon, .period {
+    background: rgba(2, 35, 38, .78);
+}
+.welcome { color: #b9e9e2; letter-spacing: .08em; }
+.header-title h1 {
+    color: #f4fffd;
+    text-shadow: 0 3px 22px rgba(42, 229, 210, .32);
+}
+.header-title h1 span {
+    color: #5be7d5;
+    text-shadow: 0 0 22px rgba(55, 230, 211, .42);
+}
+.period span { color: #b8dcd7; }
+.period .active {
+    background: linear-gradient(120deg, #087e79, #22cdbb);
+    box-shadow: 0 4px 16px rgba(22, 204, 188, .22);
+}
+.main-panel {
+    background: linear-gradient(145deg, rgba(3, 30, 33, .83), rgba(2, 20, 26, .79));
+    border-color: rgba(72, 224, 208, .48);
+    border-radius: 22px;
+    box-shadow: 0 18px 55px rgba(0,0,0,.32),
+                0 0 34px rgba(23, 207, 190, .12),
+                inset 0 1px 0 rgba(255,255,255,.07);
+}
+.panel-icon, .table-heading-icon {
+    color: #9af7e9;
+    background: linear-gradient(145deg, rgba(26, 201, 184, .24), rgba(6, 94, 94, .22));
+    border-color: rgba(102, 239, 221, .48);
+}
+.panel-heading h2, .table-heading h3 { color: #effffb; }
+.panel-heading p, .footer { color: #a7d2cc; }
+.input-label { color: #baf5ec; }
+textarea, .panel-login input, .kode-bar input {
+    background: rgba(1, 21, 25, .78);
+    border-color: rgba(68, 216, 201, .42);
+}
+textarea:focus, .panel-login input:focus, .kode-bar input:focus {
+    border-color: #65f2df;
+    box-shadow: 0 0 0 3px rgba(53, 218, 199, .12),
+                0 0 22px rgba(45, 214, 197, .15);
+}
+.cek-pesan { color: #b7eee5; }
+.status-sesi {
+    background: rgba(2, 37, 39, .94);
+    color: #c5f9f0;
+    border: 1px solid rgba(65, 222, 204, .4);
+    box-shadow: 0 8px 25px rgba(0,0,0,.22);
+}
+.status-sesi.sesi-hidup {
+    color: #aaf7d0;
+    border-color: #35c99b;
+}
+.status-sesi.sesi-habis {
+    color: #ffc0ce;
+    border-color: #ad526d;
+}
+.up-box {
+    background: linear-gradient(115deg, rgba(4, 106, 101, .42), rgba(8, 54, 58, .48));
+    border-color: rgba(78, 230, 212, .55);
+}
+.up-icon, #upValue { color: #6ef0dc; }
+.btn-process {
+    background: linear-gradient(120deg, #17bfae, #087c79);
+    border-color: rgba(139, 255, 239, .48);
+    box-shadow: 0 6px 22px rgba(10, 177, 162, .25);
+}
+.btn-copy {
+    background: linear-gradient(120deg, rgba(10, 105, 105, .82), rgba(5, 69, 75, .82));
+    border-color: rgba(83, 224, 207, .45);
+}
+.btn-delete {
+    background: rgba(111, 32, 56, .48);
+    border-color: rgba(255, 123, 157, .42);
+}
+.separator {
+    background: linear-gradient(90deg, transparent, rgba(75, 226, 210, .62), transparent);
+}
+.table-panel {
+    background: rgba(1, 25, 29, .7);
+    border-color: rgba(74, 222, 207, .42);
+}
+.table-heading {
+    background: linear-gradient(90deg, rgba(8, 111, 106, .35), rgba(3, 55, 61, .25));
+    border-bottom-color: rgba(79, 223, 207, .3);
+}
+thead th {
+    color: #c2fff5;
+    background: rgba(5, 102, 99, .82);
+    border-bottom-color: rgba(101, 238, 219, .4);
+}
+tbody td { color: #e1faf5; border-bottom-color: rgba(112, 225, 212, .12); }
+tbody tr:hover { background: rgba(35, 207, 190, .10); }
+.empty-state { color: #a8dcd4 !important; }
+.empty-icon { color: #62e7d5; }
+.modal-content {
+    background: rgba(3, 34, 38, .98);
+    border-color: rgba(86, 228, 210, .5);
+    box-shadow: 0 0 40px rgba(25, 196, 180, .18);
+}
+.modal-icon { color: #76ebd9; }
+.modal-content p { color: #a8d4ce; }
+.btn-ok { background: linear-gradient(120deg, #17bfae, #087c79); }
+.btn-cancel { background: #17474a; }
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #27bfae;
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #8af8e9;
+    outline-offset: 3px;
+}
+@media (min-width: 1200px) {
+    body { padding: 30px clamp(28px, 4vw, 64px); }
+    .main-panel { padding: clamp(22px, 2.2vw, 34px); }
+}
+@media (max-width: 750px) {
+    .main-panel { border-radius: 17px; }
+    .kode-bar { grid-template-columns: 1fr; }
+    .top-icons { margin-left: auto; }
+    .header-title h1 { line-height: 1.2; }
+}
+
+
+/* DESKTOP FIT-TO-SCREEN LAYOUT */
+@media (min-width: 751px) {
+    html, body { min-height: 100%; }
+    body {
+        min-height: 100svh;
+        height: 100svh;
+        overflow: hidden;
+        padding: 10px 22px 8px;
+        display: flex;
+        flex-direction: column;
+    }
+    .status-sesi {
+        flex: 0 0 auto;
+        margin: 0 auto 7px;
+        padding: 7px 13px;
+        font-size: 11px;
+        line-height: 1.2;
+    }
+    .topbar {
+        flex: 0 0 auto;
+        margin-bottom: 8px;
+    }
+    .search-box { padding: 9px 13px; }
+    .top-icon { width: 34px; height: 34px; }
+    .top-icons { gap: 8px; }
+    .welcome {
+        flex: 0 0 auto;
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+    .header-title {
+        flex: 0 0 auto;
+        margin-bottom: 10px;
+    }
+    .header-title h1 { font-size: clamp(22px, 2.3vw, 29px); }
+    .period span { padding: 7px 12px; }
+    .main-panel {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 13px 17px;
+        display: flex;
+        flex-direction: column;
+    }
+    .panel-heading {
+        flex: 0 0 auto;
+        margin-bottom: 10px;
+        gap: 10px;
+    }
+    .panel-icon { width: 36px; height: 36px; font-size: 17px; }
+    .panel-heading h2 { font-size: 14px; }
+    .panel-heading p { margin-top: 2px; font-size: 9px; }
+    .input-section {
+        flex: 0 0 auto;
+        gap: 14px;
+        align-items: center;
+    }
+    .input-label {
+        margin-bottom: 6px;
+        font-size: 10px;
+    }
+    .kode-bar, .panel-login { gap: 6px; margin-bottom: 8px; }
+    .kode-bar input, .panel-login input { padding: 9px 11px; font-size: 11px; }
+    .cek-pesan { min-height: 1em; margin-bottom: 5px; font-size: 10px; }
+    textarea {
+        height: clamp(78px, 13vh, 112px);
+        min-height: 78px;
+        padding: 10px 12px;
+        font-size: 11px;
+        line-height: 1.5;
+        resize: none;
+    }
+    .right-controls {
+        padding-top: 0;
+        gap: 10px;
+    }
+    .up-box { min-height: 48px; padding: 0 14px; }
+    .up-label { font-size: 11px; }
+    #upValue { font-size: 19px; }
+    .button-group { gap: 8px; }
+    .btn { min-height: 45px; padding: 8px 6px; font-size: 10px; }
+    .separator { flex: 0 0 auto; margin: 10px 0; }
+    .table-panel {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .table-heading { flex: 0 0 auto; padding: 8px 12px; gap: 9px; }
+    .table-heading-icon { width: 29px; height: 29px; font-size: 14px; }
+    .table-heading h3 { font-size: 12px; }
+    .table-responsive {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overflow: auto;
+    }
+    thead th { padding: 8px 7px; font-size: 9px; }
+    tbody td { padding: 8px 7px; font-size: 10px; }
+    .empty-state { height: 75px; }
+    .empty-icon { font-size: 20px; margin-bottom: 5px; }
+    .footer {
+        flex: 0 0 auto;
+        margin-top: 7px;
+        font-size: 8px;
+    }
+}
+@media (min-width: 751px) and (max-height: 700px) {
+    body { padding-top: 6px; padding-bottom: 5px; }
+    .status-sesi { padding: 5px 10px; margin-bottom: 5px; }
+    .topbar { margin-bottom: 5px; }
+    .header-title { margin-bottom: 7px; }
+    .main-panel { padding: 10px 14px; }
+    .panel-heading { margin-bottom: 7px; }
+    textarea { height: 72px; min-height: 72px; }
+    .separator { margin: 7px 0; }
+    .table-heading { padding: 6px 10px; }
+    .footer { margin-top: 5px; }
+}
+@media (max-width: 750px) {
+    body { height: auto; min-height: 100svh; overflow-x: hidden; overflow-y: auto; }
+    .table-responsive { max-height: 280px; }
+}
+
+
+/* MINIMAL ONE-SCREEN DASHBOARD */
+@media (min-width: 751px) {
+    html, body {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+    }
+    body {
+        height: 100svh;
+        min-height: 100svh;
+        overflow: hidden;
+        padding: 8px clamp(12px, 2vw, 28px) 7px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        background-attachment: fixed;
+    }
+
+    /* Remove decorative header elements to save vertical space. */
+    .topbar, .welcome, .period { display: none !important; }
+
+    .status-sesi {
+        position: static;
+        flex: 0 0 auto;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 10px;
+        line-height: 1.2;
+        backdrop-filter: blur(12px);
+    }
+
+    .header-title {
+        flex: 0 0 auto;
+        min-height: 34px;
+        margin: 0 0 7px;
+        justify-content: center;
+        text-align: center;
+    }
+    .header-title h1 {
+        font-size: clamp(20px, 2vw, 26px);
+        letter-spacing: -.7px;
+        line-height: 1.15;
+    }
+
+    .main-panel {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+        padding: 11px 14px 12px;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+    .panel-heading {
+        flex: 0 0 auto;
+        margin: 0 0 8px;
+        gap: 9px;
+    }
+    .panel-icon {
+        width: 31px;
+        height: 31px;
+        border-radius: 9px;
+        font-size: 15px;
+    }
+    .panel-heading h2 { font-size: 13px; }
+    .panel-heading p { display: none; }
+
+    .input-section {
+        flex: 0 0 auto;
+        grid-template-columns: minmax(0, 1.35fr) minmax(240px, .85fr);
+        gap: 12px;
+        align-items: end;
+    }
+    .input-label {
+        margin: 0 0 5px;
+        font-size: 9px;
+        letter-spacing: .35px;
+    }
+    .kode-bar, .panel-login {
+        gap: 6px;
+        margin-bottom: 6px;
+    }
+    .kode-bar {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+    .kode-bar input, .panel-login input {
+        min-width: 0;
+        padding: 8px 10px;
+        border-radius: 9px;
+        font-size: 10px;
+    }
+    .cek-pesan {
+        min-height: 0;
+        margin: 0 0 5px;
+        font-size: 9px;
+    }
+    textarea {
+        height: clamp(62px, 10vh, 82px);
+        min-height: 62px;
+        max-height: 82px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 10px;
+        line-height: 1.4;
+        resize: none;
+    }
+    .right-controls {
+        padding: 0 0 1px;
+        gap: 8px;
+        justify-content: end;
+        min-width: 0;
+    }
+    .up-box {
+        min-height: 40px;
+        padding: 0 11px;
+        border-radius: 10px;
+    }
+    .up-left { gap: 8px; }
+    .up-icon { font-size: 17px; }
+    .up-label { font-size: 10px; }
+    #upValue { font-size: 17px; }
+    .button-group { gap: 6px; }
+    .btn {
+        min-height: 38px;
+        padding: 7px 5px;
+        border-radius: 9px;
+        font-size: 9px;
+        gap: 4px;
+    }
+
+    .separator {
+        flex: 0 0 1px;
+        margin: 8px 0;
+        height: 1px;
+    }
+    .table-panel {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        border-radius: 11px;
+    }
+    .table-heading {
+        flex: 0 0 auto;
+        padding: 6px 10px;
+        gap: 7px;
+    }
+    .table-heading-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        font-size: 12px;
+    }
+    .table-heading h3 { font-size: 11px; }
+    .table-responsive {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overflow: auto;
+    }
+    table { min-width: 850px; }
+    thead th {
+        padding: 7px 6px;
+        font-size: 9px;
+        letter-spacing: .2px;
+    }
+    tbody td {
+        padding: 7px 6px;
+        font-size: 10px;
+    }
+    .empty-state { height: 58px; }
+    .empty-icon { font-size: 17px; margin-bottom: 3px; }
+
+    .footer {
+        flex: 0 0 auto;
+        margin-top: 5px;
+        font-size: 7px;
+        letter-spacing: .25px;
+    }
+}
+@media (min-width: 751px) and (max-height: 680px) {
+    body { padding-top: 5px; padding-bottom: 4px; }
+    .status-sesi { margin-bottom: 4px; padding: 4px 10px; }
+    .header-title { min-height: 28px; margin-bottom: 5px; }
+    .header-title h1 { font-size: 19px; }
+    .main-panel { padding: 8px 11px; }
+    .panel-heading { margin-bottom: 5px; }
+    textarea { height: 58px; min-height: 58px; }
+    .separator { margin: 5px 0; }
+    .table-heading { padding: 4px 8px; }
+    thead th, tbody td { padding-top: 5px; padding-bottom: 5px; }
+    .footer { margin-top: 3px; }
+}
+@media (max-width: 750px) {
+    body {
+        min-height: 100svh;
+        padding: 12px;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    .topbar { margin-bottom: 12px; }
+    .search-box { width: min(68vw, 260px); }
+    .header-title {
+        margin-bottom: 12px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .header-title h1 { font-size: 24px; }
+    .period { display: none; }
+    .main-panel { padding: 14px; }
+    .panel-heading { margin-bottom: 12px; }
+    .input-section { grid-template-columns: 1fr; gap: 10px; }
+    textarea { height: 100px; min-height: 100px; resize: vertical; }
+    .right-controls { padding-top: 0; gap: 8px; }
+    .up-box { min-height: 44px; }
+    .btn { min-height: 42px; }
+    .separator { margin: 10px 0; }
+    .table-responsive { max-height: 240px; }
+    .table-heading { padding: 8px 10px; }
+    .footer { margin-top: 8px; font-size: 7px; }
+}
+
+
+.site-file-nav{display:none!important;position:relative;z-index:40;display:flex;gap:8px;flex-wrap:wrap;margin:0 auto 12px;max-width:1200px;padding:8px 12px;border:1px solid rgba(68,216,201,.35);border-radius:12px;background:rgba(1,21,25,.82)}
+.site-file-nav a{color:#baf5ec;text-decoration:none;font-size:12px;font-weight:700;padding:7px 11px;border-radius:8px}
+.site-file-nav a.active{background:rgba(25,190,174,.22);color:#fff}
+\n
 /* Persistent collapsible multi-site navigation */
 :root{--side-width:226px;--side-mini:72px}
 body{padding-left:calc(var(--side-width) + 24px)!important;transition:padding-left .25s ease}
@@ -101,26 +1264,942 @@ body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
   .sidebar-toggle{left:calc(var(--side-mini) - 17px)!important;top:12px!important}
   body.sidebar-collapsed{padding-left:calc(var(--side-mini) + 18px)!important}
 }
+/* KHUSUS LOGO DJARUM4D */
+.djarum-logo {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    flex: 0 0 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    border-radius: 8px !important;
+}
 
-</style></head>
-<body><aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+.djarum-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block !important;
+}
+
+</style>
+</head>
+
+<body>
+<aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
   <div class="brand-mark"><span class="brand-emblem">☯</span><div class="brand-copy"><b>DATA CENTER</b><small>MULTI SITE CONTROL</small></div></div>
   <div class="nav-caption">MENU UTAMA</div>
   <nav class="side-nav" aria-label="Navigasi situs">
     <a class="nav-item " href="index.html"><span class="nav-symbol">◫</span><span class="nav-text">Overview</span><i>ALL</i></a>
-    <a class="nav-item " href="djarum4d.html"><span class="nav-symbol">✦</span><span class="nav-text">Djarum4D</span><i>01</i></a>
+    <a class="nav-item" href="djarum4d.html">
+    <span class="nav-symbol djarum-logo">
+        <img src="https://cdn.myfiles-hsgroup.com/myfiles/opr/1798624760_logo-djarum-4d-sidebar.webp" alt="Djarum4D">
+    </span>
+    <span class="nav-text">Djarum4D</span>
+    <i>01</i>
+</a>
     <a class="nav-item " href="tayo4d.html"><span class="nav-symbol">◈</span><span class="nav-text">Tayo4D</span><i>02</i></a>
     <a class="nav-item " href="bigo4d.html"><span class="nav-symbol">⬡</span><span class="nav-text">Bigo4D</span><i>03</i></a>
     <a class="nav-item active" href="ayutogel.html"><span class="nav-symbol">❋</span><span class="nav-text">AyuTogel</span><i>04</i></a>
   </nav>
   <div class="sidebar-foot"><span class="pulse-dot"></span><span class="foot-copy"> SYSTEM READY <small>4 SITE WORKSPACE</small></span></div>
 </aside>
-<button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Sembunyikan menu" title="Sembunyikan / tampilkan menu">‹</button><main class="wrap">
+<button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Sembunyikan menu" title="Sembunyikan / tampilkan menu">‹</button>
 
-<section class="card"><div class="icon">❋</div><small>MODUL BELUM TERSEDIA</small><h1>AyuTogel</h1>
-<p>Area kerja untuk AyuTogel masih kosong. Modul dan tema khusus akan ditambahkan setelah file project AyuTogel tersedia.</p>
-<div class="status">MENUNGGU FILE PROJECT</div></section>
-</main><script>
+<div id="statusSesi" class="status-sesi">Mengecek session...</div>
+
+<!-- HEADER -->
+
+<div class="topbar">
+
+    <input
+        class="search-box"
+        type="text"
+        placeholder="⌕   Cari sesuatu..."
+    >
+
+    <div class="top-icons">
+        <div class="top-icon">▤</div>
+        <div class="top-icon">♧</div>
+        <div class="top-icon">A</div>
+    </div>
+
+</div>
+
+<div class="welcome">Selamat datang, Admin</div>
+
+<div class="header-title">
+
+    <h1>✦ Welcome <span>Djarum4D</span></h1>
+
+    <div class="period">
+        <span class="active">Hari ini</span>
+        <span>Minggu</span>
+        <span>Bulan</span>
+        <span>☰</span>
+    </div>
+
+</div>
+
+<!-- MAIN PANEL -->
+
+<nav class="site-file-nav">
+<a href="index.html">Overview</a><a class="active" href="djarum4d.html">Djarum4D</a><a href="tayo4d.html">Tayo4D</a><a href="bigo4d.html">Bigo4D</a><a href="ayutogel.html">AyuTogel</a>
+</nav>
+<div class="main-panel">
+
+    <div class="panel-heading">
+
+        <div class="panel-icon">◈</div>
+
+        <div>
+            <h2>Panel Pengolahan Data</h2>
+            <p>Masukkan data transaksi untuk memulai proses pengolahan</p>
+        </div>
+
+    </div>
+
+    <!-- INPUT AND CONTROLS -->
+
+    <div class="input-section">
+
+        <div>
+
+            <label class="input-label">
+                KODE ROUND
+            </label>
+            <div class="kode-bar">
+                <input id="kodeRound" inputmode="numeric" maxlength="30" placeholder="Angka round, 8 sampai 30 digit" autocomplete="off">
+                <button type="button" class="btn btn-process" id="btnCariKode">CARI KODE</button>
+                <button type="button" class="btn btn-copy" id="btnBukaLogin">LOGIN CAPTCHA</button>
+            </div>
+            <p id="pesanCek" class="cek-pesan"></p>
+            <div id="panelLogin" class="panel-login" hidden>
+                <img id="gambarCaptcha" alt="captcha">
+                <input id="userIdn" maxlength="20" placeholder="Username" autocomplete="off">
+                <input id="passIdn" type="password" maxlength="64" placeholder="Password" autocomplete="new-password">
+                <input id="angkaCaptcha" inputmode="numeric" maxlength="8" placeholder="Angka captcha" autocomplete="off">
+                <button type="button" class="btn btn-copy" id="btnAmbilCaptcha">AMBIL CAPTCHA</button>
+                <button type="button" class="btn btn-process" id="btnLoginIdn">LOGIN</button>
+            </div>
+
+            <label class="input-label" style="display:none">
+                INPUT DATA TRANSAKSI
+            </label>
+
+            <textarea
+                id="inputData"
+                placeholder="Tempel data transaksi di sini..."
+                style="display:none"
+            ></textarea>
+
+        </div>
+
+        <div class="right-controls">
+
+            <div class="up-box" id="upSpan" style="display:none">
+
+                <div class="up-left">
+
+                    <span class="up-icon">↗</span>
+
+                    <span class="up-label">
+                        UP KEMENANGAN
+                    </span>
+
+                </div>
+
+                <span id="upValue">-</span>
+
+            </div>
+
+            <div class="button-group">
+
+                <button
+                    class="btn btn-copy"
+                    onclick="copyTableData()"
+                >
+                    ▣ SALIN DATA
+                </button>
+
+                <button
+                    class="btn btn-delete"
+                    onclick="confirmDelete()"
+                >
+                    ♲ HAPUS DATA
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="separator"></div>
+
+    <!-- MAHJONG TABLE -->
+
+    <div class="table-panel">
+
+        <div class="table-heading">
+
+            <div class="table-heading-icon">▥</div>
+
+            <h3>Hasil Panel Pengolahan Data</h3>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>NO</th>
+                        <th>USER ID</th>
+                        <th>NAMA</th>
+                        <th>REKENING</th>
+                        <th>GAME</th>
+                        <th>TICKET</th>
+                        <th>MENANG</th>
+                        <th>BET</th>
+                        <th>UP</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tbodyBonus">
+
+                    <tr>
+                        <td colspan="9" class="empty-state">
+                            <span class="empty-icon">◈</span>
+                            Belum ada data yang diproses
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    <span>AYUTOGEL • DATA MANAGEMENT</span>
+    <span>EMERALD TOSCA • PREMIUM INTERFACE</span>
+</div>
+
+<!-- MODAL -->
+
+<div id="customModal">
+
+    <div class="modal-content">
+
+        <div class="modal-icon" id="modalIcon">✓</div>
+
+        <h2 id="modalMessage">Berhasil</h2>
+
+        <p id="modalDescription"></p>
+
+        <div class="modal-buttons" id="modalButtons">
+            <button class="btn-ok" onclick="closeModal()">OK</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<select id="situsCari" aria-label="Situs aktif" hidden>
+  <option value="regc" >Djarum4D</option>
+  <option value="tayo4d" >Tayo4D</option>
+  <option value="bigo4d" >Bigo4D</option>
+  <option value="ayutogel" selected>AyuTogel</option>
+</select>
+
+<script>
+
+
+/* ELEMENTS */
+
+const CEK_URL = "https://bknew.ithsgroup.com/cek_round";
+const CEK_KUNCI = "kmenang-4r8k-2m7q";
+let challengeId = "";
+
+let sesiSampai = "";
+let catatanSesi = "";
+let serverPahamSitus = false;
+
+function kunciSitus() {
+    const el = document.getElementById("situsCari");
+    return el ? el.value : "regc";
+}
+
+function namaSitus() {
+    const el = document.getElementById("situsCari");
+    if (!el || !el.options[el.selectedIndex]) {
+        return "Djarum";
+    }
+    return el.options[el.selectedIndex].text;
+}
+
+function tulisSisa(total) {
+    const jam = Math.floor(total / 3600);
+    const menit = Math.floor((total % 3600) / 60);
+    const detik = total % 60;
+    const dua = function (angka) { return (angka < 10 ? "0" : "") + angka; };
+    if (jam > 0) {
+        return jam + ":" + dua(menit) + ":" + dua(detik);
+    }
+    return menit + ":" + dua(detik);
+}
+
+function lukisSesi() {
+    const el = document.getElementById("statusSesi");
+    if (!el) {
+        return;
+    }
+    const nama = namaSitus();
+    if (catatanSesi) {
+        el.textContent = catatanSesi;
+        el.className = "status-sesi sesi-habis";
+        return;
+    }
+    if (!sesiSampai) {
+        el.textContent = "Session " + nama + " habis. Klik Login captcha.";
+        el.className = "status-sesi sesi-habis";
+        return;
+    }
+    const sisa = Math.round((new Date(sesiSampai).getTime() - Date.now()) / 1000);
+    if (sisa <= 0) {
+        sesiSampai = "";
+        el.textContent = "Session " + nama + " habis. Klik Login captcha.";
+        el.className = "status-sesi sesi-habis";
+        return;
+    }
+    el.textContent = "Session " + nama + " aktif. Sisa " + tulisSisa(sisa);
+    el.className = "status-sesi sesi-hidup";
+}
+
+function muatSesi() {
+    const minta = kunciSitus();
+    cekPost("/sesi", { situs: minta }).then(function (data) {
+        serverPahamSitus = !!(data && data.situs);
+        if (data && data.situs && data.situs !== minta) {
+            sesiSampai = "";
+            catatanSesi = namaSitus() + " belum login.";
+            lukisSesi();
+            return;
+        }
+        if (!serverPahamSitus && minta !== "regc") {
+            sesiSampai = "";
+            catatanSesi = namaSitus() + " belum login. Yang hidup masih session Djarum.";
+            lukisSesi();
+            return;
+        }
+        catatanSesi = "";
+        sesiSampai = data && data.ok && data.expiresAt ? data.expiresAt : "";
+        lukisSesi();
+    }).catch(function () {
+        const el = document.getElementById("statusSesi");
+        if (el && !sesiSampai) {
+            el.textContent = "Session belum terbaca.";
+        }
+    });
+}
+
+function pesanCek(teks) {
+    const el = document.getElementById("pesanCek");
+    if (el) el.textContent = teks || "";
+}
+
+function cekPost(path, fields) {
+    const body = new URLSearchParams(fields || {});
+    body.set("kunci", CEK_KUNCI);
+    const situs = document.getElementById("situsCari");
+    if (situs && !body.has("situs")) {
+        body.set("situs", situs.value);
+    }
+    return fetch(CEK_URL + path, { method: "POST", body }).then(function (res) {
+        return res.json();
+    });
+}
+
+document.getElementById("btnBukaLogin").addEventListener("click", function () {
+    const panel = document.getElementById("panelLogin");
+    panel.hidden = !panel.hidden;
+});
+
+document.getElementById("btnAmbilCaptcha").addEventListener("click", function () {
+    pesanCek("Mengambil captcha...");
+    cekPost("/captcha", { baru: "1" }).then(function (data) {
+        if (data.imageBase64) {
+            document.getElementById("gambarCaptcha").src = "data:image/png;base64," + data.imageBase64;
+            document.getElementById("angkaCaptcha").value = "";
+            challengeId = data.challengeId || "";
+            pesanCek("Gambar baru. Ketik 6 karakter yang ada di gambar ini.");
+            return;
+        }
+        pesanCek(data.pesan || "Gambar belum siap. Klik ambil captcha lagi.");
+    }).catch(function () {
+        pesanCek("API belum menjawab. Halaman server perlu di-pull dulu.");
+    });
+});
+
+document.getElementById("btnLoginIdn").addEventListener("click", function () {
+    const captcha = document.getElementById("angkaCaptcha").value.trim();
+    const password = document.getElementById("passIdn").value;
+    if (captcha.length !== 6) {
+        pesanCek("Captcha harus tepat 6 karakter, sama dengan gambar yang sekarang. Yang di kotak ada " + captcha.length + ".");
+        return;
+    }
+    if (password.length > 20) {
+        pesanCek("Password panel IDN maksimal 20 karakter. Yang lebih panjang dipotong, lalu ditolak.");
+        return;
+    }
+    if (kunciSitus() !== "regc" && !serverPahamSitus) {
+        pesanCek("Jangan login " + namaSitus() + " dulu. Server masih menulis ke session Djarum.");
+        return;
+    }
+    pesanCek("Mengirim login...");
+    cekPost("/masuk", {
+        challengeId: challengeId,
+        username: document.getElementById("userIdn").value,
+        password: password,
+        captcha: captcha
+    }).then(function (data) {
+        pesanCek(data.pesan || (data.ok ? "Login berhasil." : "Login gagal."));
+        if (data.ok) {
+            document.getElementById("passIdn").value = "";
+            document.getElementById("angkaCaptcha").value = "";
+            document.getElementById("panelLogin").hidden = true;
+            if (data.expiresAt) {
+                catatanSesi = "";
+                sesiSampai = data.expiresAt;
+                lukisSesi();
+            } else {
+                muatSesi();
+            }
+        } else if (data.imageBase64) {
+            document.getElementById("gambarCaptcha").src = "data:image/png;base64," + data.imageBase64;
+            document.getElementById("angkaCaptcha").value = "";
+            challengeId = data.challengeId || challengeId;
+            pesanCek((data.pesan || "Login ditolak.") + " Gambar sudah berganti. Ketik 6 karakter dari gambar yang baru.");
+        }
+    }).catch(function () {
+        pesanCek("API belum menjawab. Halaman server perlu di-pull dulu.");
+    });
+});
+
+document.getElementById("btnCariKode").addEventListener("click", function () {
+    const kode = document.getElementById("kodeRound").value.replace(/\D/g, "");
+    if (!/^\d{8,30}$/.test(kode)) {
+        pesanCek("Isi angka round, 8 sampai 30 digit.");
+        return;
+    }
+    if (kunciSitus() !== "regc" && !serverPahamSitus) {
+        pesanCek("Cari kode " + namaSitus() + " belum jalan. Server masih mencari di Djarum.");
+        return;
+    }
+    pesanCek("Mencari kode...");
+    cekPost("/cari", { kode: kode }).then(function (data) {
+        if (!data.ok) {
+            pesanCek(data.pesan || "Kode tidak ketemu.");
+            return;
+        }
+        ta.value = data.teks || "";
+        pesanCek("Ketemu. Data dimasukkan ke pengolahan.");
+        processDataManual();
+    }).catch(function () {
+        pesanCek("API belum menjawab. Halaman server perlu di-pull dulu.");
+    });
+});
+
+document.getElementById("situsCari").addEventListener("change", function () {
+    challengeId = "";
+    document.getElementById("angkaCaptcha").value = "";
+    const gambar = document.getElementById("gambarCaptcha");
+    if (gambar) {
+        gambar.removeAttribute("src");
+    }
+    sesiSampai = "";
+    catatanSesi = "";
+    lukisSesi();
+    muatSesi();
+});
+
+muatSesi();
+setInterval(lukisSesi, 1000);
+setInterval(muatSesi, 30000);
+
+const ta = document.getElementById("inputData");
+const tbody = document.getElementById("tbodyBonus");
+const upBox = document.getElementById("upSpan");
+const upValue = document.getElementById("upValue");
+const modal = document.getElementById("customModal");
+
+let processedRows = [];
+
+/* PROCESS DATA */
+
+function processDataManual() {
+
+    const text = ta.value.trim();
+
+    if (!text) {
+        showModal(
+            "Data Kosong",
+            "Silakan masukkan data terlebih dahulu.",
+            "!"
+        );
+        return;
+    }
+
+    const blocks = text.split(/\n\s*\n/);
+
+    const rows = blocks.map(parseBlock).filter(Boolean);
+
+    if (!rows.length) {
+
+        processedRows = [];
+        renderEmpty();
+
+        showModal(
+            "Data Tidak Ditemukan",
+            "Format data belum dapat dibaca.",
+            "!"
+        );
+
+        return;
+    }
+
+    processedRows = rows;
+
+    renderTable(rows);
+    window.hsSaveOverviewTransactions && window.hsSaveOverviewTransactions(rows);
+
+    showModal(
+        "Proses Berhasil",
+        `${rows.length} data berhasil diproses.`,
+        "✓"
+    );
+}
+
+/* PARSER */
+
+function parseBlock(block) {
+
+    const lines = block.split(/\r?\n/);
+
+    let data = {
+        userId: "-",
+        permainan: "-",
+        ticket: "-",
+        menang: 0,
+        taruhan: 0
+    };
+
+    // TICKET DARI BARIS SETELAH CR
+
+    for (let i = 0; i < lines.length; i++) {
+
+        if (!/^\s*CR(?=\d|\s|:|-|$)/i.test(lines[i])) {
+            continue;
+        }
+
+        const diBarisCr = lines[i].match(/\d{8,30}/);
+        if (diBarisCr) {
+            data.ticket = diBarisCr[0];
+            break;
+        }
+
+        for (let j = i + 1; j < lines.length; j++) {
+
+            const ticketLine = lines[j].trim();
+
+            if (!ticketLine) continue;
+
+            if (/^(?:CR(?=\d|\s|:|-|$)|Ext\.?\s*ID\b)/i.test(ticketLine)) {
+                break;
+            }
+
+            const match = ticketLine.match(/\d{8,30}/);
+
+            if (match) data.ticket = match[0];
+
+            break;
+        }
+
+        if (data.ticket !== "-") break;
+    }
+
+    // FALLBACK EXT ID
+
+    if (data.ticket === "-") {
+
+        const extLine = lines.find(line =>
+            /^\s*Ext\.?\s*ID\b/i.test(line)
+        );
+
+        if (extLine) {
+
+            const numbers = extLine.match(/\d{18,20}/g) || [];
+
+            if (numbers.length >= 2) {
+                data.ticket = numbers[1];
+            }
+        }
+    }
+
+    // GAME, CREDIT, DEBIT, USER ID
+
+    lines.forEach((line, i) => {
+
+        const clean = line.trim();
+        const lower = clean.toLowerCase();
+
+        if (
+            lower.includes("mahjong") ||
+            lower.includes("ways") ||
+            lower.includes("wild bandito") ||
+            lower.includes("lucky neko")
+        ) {
+            data.permainan = clean;
+        }
+
+        if (lower.includes("credit")) {
+
+            data.menang =
+                extractMoney(clean) ||
+                (lines[i + 1]
+                    ? extractMoney(lines[i + 1])
+                    : 0);
+        }
+
+        if (lower.includes("debit")) {
+
+            data.taruhan =
+                extractMoney(clean) ||
+                (lines[i + 1]
+                    ? extractMoney(lines[i + 1])
+                    : 0);
+        }
+
+        if (
+            clean.length >= 3 &&
+            clean.length <= 32 &&
+            /^[a-zA-Z0-9_]+$/.test(clean) &&
+            !/(idr|credit|debit|pg|balance|mahjong)/i.test(lower)
+        ) {
+            data.userId = clean;
+        }
+
+    });
+
+    return data;
+}
+
+/* MONEY */
+
+function extractMoney(str) {
+
+    return parseInt(
+        str.replace(/[.,]/g, "")
+           .replace(/[^\d]/g, "")
+    ) || 0;
+}
+
+/* FORMAT TABLE */
+
+function renderTable(rows) {
+
+    tbody.innerHTML = "";
+
+    let totalMenang = 0;
+    let totalBet = 0;
+
+    rows.forEach((r, index) => {
+
+        totalMenang += r.menang;
+        totalBet += r.taruhan;
+
+        const up = r.taruhan > 0
+            ? r.menang / r.taruhan
+            : 0;
+
+        const tr = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            r.userId,
+            "-",
+            "-",
+            r.permainan,
+            r.ticket,
+            r.menang.toLocaleString("en-US"),
+            r.taruhan.toLocaleString("en-US"),
+            Math.round(up) + "x"
+        ];
+
+        values.forEach((value, i) => {
+
+            const td = document.createElement("td");
+
+            td.textContent = value;
+
+            if (up >= 300) {
+                td.classList.add("konslet-text");
+            }
+
+            if (i === 6) {
+                td.style.fontWeight = "800";
+            }
+
+            if (i === 8) {
+                td.style.color = "#d69aff";
+                td.style.fontWeight = "800";
+            }
+
+            tr.appendChild(td);
+
+        });
+
+        tbody.appendChild(tr);
+
+    });
+
+    const overallUP = totalBet > 0
+        ? Math.round(totalMenang / totalBet)
+        : 0;
+
+    upValue.textContent = overallUP + "x";
+
+    upBox.classList.toggle(
+        "up-flash-konslet",
+        overallUP >= 300
+    );
+}
+
+/* EMPTY TABLE */
+
+function renderEmpty() {
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="9" class="empty-state">
+                <span class="empty-icon">◈</span>
+                Belum ada data yang diproses
+            </td>
+        </tr>
+    `;
+
+    upValue.textContent = "-";
+
+    upBox.classList.remove("up-flash-konslet");
+}
+
+/* COPY DATA */
+
+async function copyTableData() {
+
+    if (!processedRows.length) {
+
+        showModal(
+            "Belum Ada Data",
+            "Proses data terlebih dahulu sebelum menyalin.",
+            "!"
+        );
+
+        return;
+    }
+
+    // Salin hanya kolom yang diminta.
+    const headers = [
+        "USER ID",
+        "NAMA REKENING",
+        "NOMOR REKENING",
+        "PERMAINAN",
+        "KODE TICKET",
+        "TOTAL KEMENANGAN",
+        "NILAI TARUHAN"
+    ];
+
+    const output = [
+        headers.join("\t"),
+        ...processedRows.map(r => [
+            r.userId || "-",
+            r.namaRekening || r.nama || "-",
+            r.nomorRekening || r.rekening || "-",
+            r.permainan || "-",
+            r.ticket || "-",
+            Number(r.menang || 0).toLocaleString("en-US"),
+            Number(r.taruhan || 0).toLocaleString("en-US")
+        ].join("\t"))
+    ].join("\n");
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(output);
+
+        } else {
+
+            fallbackCopy(output);
+
+        }
+
+        showModal(
+            "Data Berhasil Disalin",
+            `${processedRows.length} data berhasil disalin dengan 7 kolom yang dipilih.`,
+            "✓"
+        );
+
+    } catch (error) {
+
+        try {
+
+            fallbackCopy(output);
+
+            showModal(
+                "Data Berhasil Disalin",
+                "Data berhasil disalin.",
+                "✓"
+            );
+
+        } catch (err) {
+
+            showModal(
+                "Gagal Menyalin",
+                "Periksa izin clipboard browser.",
+                "!"
+            );
+
+        }
+    }
+}
+
+/* FALLBACK COPY */
+
+function fallbackCopy(text) {
+
+    const helper = document.createElement("textarea");
+
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+
+    helper.style.position = "fixed";
+    helper.style.left = "-9999px";
+
+    document.body.appendChild(helper);
+
+    helper.focus();
+    helper.select();
+    helper.setSelectionRange(0, helper.value.length);
+
+    const copied = document.execCommand("copy");
+
+    document.body.removeChild(helper);
+
+    if (!copied) {
+        throw new Error("Clipboard ditolak");
+    }
+}
+
+/* DELETE CONFIRM */
+
+function confirmDelete() {
+
+    if (!ta.value.trim() && !processedRows.length) {
+
+        showModal(
+            "Tidak Ada Data",
+            "Tidak ada data untuk dihapus.",
+            "!"
+        );
+
+        return;
+    }
+
+    document.getElementById("modalIcon").textContent = "!";
+    document.getElementById("modalMessage").textContent = "Hapus Semua Data?";
+    document.getElementById("modalDescription").textContent =
+        "Seluruh input dan hasil tabel akan dihapus.";
+
+    document.getElementById("modalButtons").innerHTML = `
+        <button class="btn-cancel" onclick="closeModal()">
+            BATAL
+        </button>
+        <button class="btn-ok" onclick="deleteAllData()">
+            HAPUS DATA
+        </button>
+    `;
+
+    modal.style.display = "flex";
+}
+
+/* DELETE DATA */
+
+function deleteAllData() {
+
+    ta.value = "";
+    processedRows = [];
+
+    renderEmpty();
+    closeModal();
+
+    showModal(
+        "Data Berhasil Dihapus",
+        "Input dan hasil tabel sudah dibersihkan.",
+        "✓"
+    );
+}
+
+/* MODAL */
+
+function showModal(message, description, icon) {
+
+    document.getElementById("modalIcon").textContent = icon || "✓";
+    document.getElementById("modalMessage").textContent = message;
+    document.getElementById("modalDescription").textContent = description;
+
+    document.getElementById("modalButtons").innerHTML = `
+        <button class="btn-ok" onclick="closeModal()">OK</button>
+    `;
+
+    modal.style.display = "flex";
+}
+
+function closeModal() {
+    modal.style.display = "none";
+}
+
+window.addEventListener("keydown", e => {
+
+    if (e.key === "Escape") {
+        closeModal();
+    }
+
+});
+
+modal.addEventListener("click", e => {
+
+    if (e.target === modal) {
+        closeModal();
+    }
+
+});
+
+
+</script>
+
+<script>
 (function(){
  const key='multi_site_sidebar_collapsed_v1';
  const button=document.getElementById('sidebarToggle');
@@ -141,4 +2220,24 @@ body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
    try{localStorage.setItem(key,next?'1':'0');}catch(e){}
  });
 })();;
-</script></body></html>
+</script>
+
+<script>
+/* Keep the original 3D SHIO Overview daily counts in sync with the new API flow. */
+window.hsSaveOverviewTransactions = function(rows) {
+  try {
+    const key = "multisite_daily_transactions_v2";
+    const d = new Date();
+    const date = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    const site = document.getElementById("situsCari")?.value || "regc";
+    const siteKey = site === "regc" ? "djarum4d" : site;
+    const all = JSON.parse(localStorage.getItem(key) || "{}");
+    if (!all[date]) all[date] = {};
+    all[date][siteKey] = Array.isArray(rows) ? rows : [];
+    localStorage.setItem(key, JSON.stringify(all));
+  } catch (e) {}
+};
+</script>
+
+</body>
+</html>
