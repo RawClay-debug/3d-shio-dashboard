@@ -1305,27 +1305,79 @@ body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
     filter: drop-shadow(0 0 5px rgba(0,255,230,.4));
 }
 
-/* SHARED MULTI-SITE SIDEBAR: consistent sizing and active state */
+
+/* SHARED SIDEBAR LAYOUT — identical on Overview and every site page */
+.sidebar {
+    width: 226px !important;
+    padding: 22px 15px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+}
+.sidebar .brand-mark {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 2px 4px 25px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(83,231,215,.16) !important;
+    white-space: nowrap !important;
+}
+.sidebar .brand-emblem {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 49px !important;
+    width: 49px !important;
+    height: 49px !important;
+}
+.sidebar .brand-mark b {
+    display: block !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 1.2px !important;
+}
+.sidebar .brand-mark small {
+    display: block !important;
+    margin-top: 4px !important;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 1px !important;
+}
+.sidebar .nav-caption {
+    display: block !important;
+    margin: 24px 9px 10px !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 1.6px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+}
 .sidebar .side-nav {
     display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
 }
 .sidebar .side-nav .nav-item {
     display: flex !important;
     align-items: center !important;
+    justify-content: flex-start !important;
     gap: 12px !important;
     width: 100% !important;
-    min-height: 56px !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
     box-sizing: border-box !important;
-    padding: 9px 11px !important;
+    padding: 10px 11px !important;
+    margin: 0 !important;
     border: 1px solid transparent !important;
     border-radius: 12px !important;
-    color: #a8c9c6 !important;
-    font: 600 11px Inter, Arial, sans-serif !important;
+    font: 600 12px Inter, Arial, sans-serif !important;
+    line-height: 1.2 !important;
     text-align: left !important;
     text-decoration: none !important;
     white-space: nowrap !important;
-    cursor: pointer !important;
 }
 .sidebar .side-nav .nav-symbol {
     display: grid !important;
@@ -1333,7 +1385,9 @@ body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
     flex: 0 0 36px !important;
     width: 36px !important;
     height: 36px !important;
-    box-sizing: border-box !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
     border-radius: 8px !important;
     overflow: visible !important;
 }
@@ -1347,16 +1401,18 @@ body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
 }
 .sidebar .side-nav .nav-text {
     display: inline-block !important;
+    flex: 0 1 auto !important;
     margin: 0 !important;
-    font: 600 11px Inter, Arial, sans-serif !important;
+    font: 600 12px Inter, Arial, sans-serif !important;
     line-height: 1.2 !important;
 }
 .sidebar .side-nav .nav-item i {
+    display: block !important;
     margin-left: auto !important;
     font-style: normal !important;
-    font-size: 8px !important;
+    font-size: 9px !important;
+    line-height: 1 !important;
     letter-spacing: .8px !important;
-    color: #649b96 !important;
 }
 .sidebar .side-nav .nav-item.active {
     color: #eafffc !important;
@@ -1364,10 +1420,48 @@ body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
     border-color: rgba(82,233,218,.42) !important;
     box-shadow: inset 3px 0 #50e4d4, 0 6px 18px rgba(0,0,0,.15) !important;
 }
-.sidebar .side-nav .nav-item:not(.active):hover {
-    color: #eafffc !important;
-    background: rgba(14,143,135,.16) !important;
-    border-color: rgba(82,233,218,.2) !important;
+/* Preserve the existing collapsed-sidebar behavior. */
+body.sidebar-collapsed .sidebar {
+    width: 72px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+}
+body.sidebar-collapsed .sidebar .brand-mark {
+    justify-content: center !important;
+    padding: 2px 0 18px !important;
+}
+body.sidebar-collapsed .sidebar .brand-mark > div,
+body.sidebar-collapsed .sidebar .nav-caption,
+body.sidebar-collapsed .sidebar .nav-text,
+body.sidebar-collapsed .sidebar .nav-item i {
+    display: none !important;
+}
+body.sidebar-collapsed .sidebar .side-nav .nav-item {
+    justify-content: center !important;
+    padding: 10px 7px !important;
+}
+@media (max-width: 750px) {
+    .sidebar {
+        width: 72px !important;
+        padding: 12px 9px !important;
+    }
+    .sidebar .brand-mark {
+        justify-content: center !important;
+        padding: 2px 0 18px !important;
+    }
+    .sidebar .brand-mark > div,
+    .sidebar .nav-caption,
+    .sidebar .nav-text,
+    .sidebar .nav-item i {
+        display: none !important;
+    }
+    .sidebar .side-nav .nav-item {
+        justify-content: center !important;
+        height: 52px !important;
+        min-height: 52px !important;
+        max-height: 52px !important;
+        padding: 8px 7px !important;
+    }
 }
 
 </style>
