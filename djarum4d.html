@@ -1304,6 +1304,72 @@ body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
     border-radius: 8px;
     filter: drop-shadow(0 0 5px rgba(0,255,230,.4));
 }
+
+/* SHARED MULTI-SITE SIDEBAR: consistent sizing and active state */
+.sidebar .side-nav {
+    display: grid !important;
+    gap: 8px !important;
+}
+.sidebar .side-nav .nav-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-height: 56px !important;
+    box-sizing: border-box !important;
+    padding: 9px 11px !important;
+    border: 1px solid transparent !important;
+    border-radius: 12px !important;
+    color: #a8c9c6 !important;
+    font: 600 11px Inter, Arial, sans-serif !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+}
+.sidebar .side-nav .nav-symbol {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    box-sizing: border-box !important;
+    border-radius: 8px !important;
+    overflow: visible !important;
+}
+.sidebar .side-nav .nav-symbol img {
+    display: block !important;
+    width: 36px !important;
+    height: 36px !important;
+    object-fit: contain !important;
+    border-radius: 8px !important;
+    filter: drop-shadow(0 0 5px rgba(0,255,230,.4)) !important;
+}
+.sidebar .side-nav .nav-text {
+    display: inline-block !important;
+    margin: 0 !important;
+    font: 600 11px Inter, Arial, sans-serif !important;
+    line-height: 1.2 !important;
+}
+.sidebar .side-nav .nav-item i {
+    margin-left: auto !important;
+    font-style: normal !important;
+    font-size: 8px !important;
+    letter-spacing: .8px !important;
+    color: #649b96 !important;
+}
+.sidebar .side-nav .nav-item.active {
+    color: #eafffc !important;
+    background: linear-gradient(110deg,rgba(14,143,135,.32),rgba(20,73,80,.28)) !important;
+    border-color: rgba(82,233,218,.42) !important;
+    box-shadow: inset 3px 0 #50e4d4, 0 6px 18px rgba(0,0,0,.15) !important;
+}
+.sidebar .side-nav .nav-item:not(.active):hover {
+    color: #eafffc !important;
+    background: rgba(14,143,135,.16) !important;
+    border-color: rgba(82,233,218,.2) !important;
+}
+
 </style>
 </head>
 
@@ -1313,14 +1379,13 @@ body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
   <div class="nav-caption">MENU UTAMA</div>
   
 <nav class="side-nav" aria-label="Navigasi situs">
-
     <a class="nav-item" href="index.html">
         <span class="nav-symbol">◫</span>
         <span class="nav-text">Overview</span>
         <i>ALL</i>
     </a>
 
-    <a class="nav-item" href="djarum4d.html">
+    <a class="nav-item active" href="djarum4d.html">
         <span class="nav-symbol">
             <img src="https://cdn.myfiles-hsgroup.com/myfiles/opr/1798624760_logo-djarum-4d-sidebar.webp" alt="Djarum4D">
         </span>
@@ -1351,7 +1416,6 @@ body.sidebar-collapsed .pulse-dot{margin:2px 0 0!important}
         <span class="nav-text">AyuTogel</span>
         <i>04</i>
     </a>
-
 </nav>
   <div class="sidebar-foot"><span class="pulse-dot"></span><span class="foot-copy"> SYSTEM READY <small>4 SITE WORKSPACE</small></span></div>
 </aside>
