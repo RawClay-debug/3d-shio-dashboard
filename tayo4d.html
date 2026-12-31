@@ -1465,12 +1465,50 @@ body.sidebar-collapsed .sidebar .side-nav .nav-item {
     }
 }
 
+
+/* HOSE GROUP BRAND LOGO — image only, no circular frame */
+.sidebar .brand-emblem.brand-emblem-image {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 49px !important;
+    width: 49px !important;
+    height: 49px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    text-shadow: none !important;
+    overflow: visible !important;
+}
+.sidebar .brand-emblem.brand-emblem-image .brand-logo {
+    display: block !important;
+    width: 49px !important;
+    height: 49px !important;
+    max-width: 49px !important;
+    max-height: 49px !important;
+    object-fit: contain !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
 </style>
+    <link rel="icon" type="image/png" href="https://bknew.ithsgroup.com/favicon.png">
 </head>
 
 <body>
 <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
-  <div class="brand-mark"><span class="brand-emblem">☯</span><div><b>HOSE GROUP</b><small>MULTI SITE CONTROL</small></div></div>
+  <div class="brand-mark">
+    <span class="brand-emblem brand-emblem-image" aria-label="HOSE GROUP">
+        <img src="https://bknew.ithsgroup.com/favicon.png" alt="HOSE GROUP" class="brand-logo">
+    </span>
+    <div><b>HOSE GROUP</b><small>MULTI SITE CONTROL</small></div>
+</div>
   <div class="nav-caption">MENU UTAMA</div>
   <nav class="side-nav" aria-label="Navigasi situs">
     <a class="nav-item" href="index.html">
